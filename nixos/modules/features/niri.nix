@@ -11,6 +11,66 @@
     let
       luciole = config.programs.luciole.package;
       lucioleDesktop = "dev.noctalia.luciole.desktop";
+      syncLucioleTheme = pkgs.writeShellApplication {
+        name = "noctalia-sync-luciole-theme";
+        runtimeInputs = [ pkgs.coreutils pkgs.jq ];
+        text = ''
+          palette=$1
+          directory="$2"
+          mkdir -p "$directory"
+          temporary=$(mktemp "$directory/.colors.XXXXXX")
+          trap 'rm -f "$temporary"' EXIT
+
+          {
+            echo '[colors]'
+            jq -er '
+              def valid_color: type == "string" and test("^#[0-9a-fA-F]{6}$");
+              def hex_digits: "0123456789abcdef";
+              def channels:
+                ascii_downcase[1:] | explode
+                | map(. as $digit | hex_digits | index([$digit] | implode))
+                | [.[0]*16 + .[1], .[2]*16 + .[3], .[4]*16 + .[5]];
+              def hex_byte:
+                (./16 | floor) as $high | (. % 16) as $low
+                | hex_digits | .[$high:$high+1] + .[$low:$low+1];
+              def blend($base; $tint; $weight):
+                ($base | channels) as $from | ($tint | channels) as $to
+                | "#" + ([range(3) as $i
+                  | ($from[$i] * (1 - $weight) + $to[$i] * $weight | round | hex_byte)]
+                  | join(""));
+              def accent_container($accent):
+                if $accent | valid_color then blend(.mSurface; $accent; 0.25) else .mSurface end;
+              if [.mPrimary, .mOnPrimary, .mSurface, .mOnSurface] | all(valid_color)
+              then .
+              else error("Noctalia palette is missing required colors")
+              end
+              |
+              {
+                primary: .mPrimary, on_primary: .mOnPrimary,
+                secondary: .mSecondary, on_secondary: .mOnSecondary,
+                tertiary: .mTertiary, on_tertiary: .mOnTertiary,
+                error: .mError, on_error: .mOnError,
+                surface: .mSurface, on_surface: .mOnSurface,
+                primary_container: accent_container(.mPrimary), on_primary_container: .mOnSurface,
+                secondary_container: accent_container(.mSecondary), on_secondary_container: .mOnSurface,
+                tertiary_container: accent_container(.mTertiary), on_tertiary_container: .mOnSurface,
+                error_container: accent_container(.mError), on_error_container: .mOnSurface,
+                surface_container_low: blend(.mSurface; .mOnSurface; 0.04),
+                surface_container: blend(.mSurface; .mOnSurface; 0.08),
+                surface_container_high: blend(.mSurface; .mOnSurface; 0.12),
+                surface_container_highest: blend(.mSurface; .mOnSurface; 0.16),
+                on_surface_variant: .mOnSurfaceVariant,
+                outline_variant: .mOutline, shadow: .mShadow,
+                hover: .mHover, on_hover: .mOnHover
+              }
+              | to_entries[]
+              | select(.value | valid_color)
+              | "\(.key) = \(.value | @json)"
+            ' "$palette"
+          } > "$temporary"
+          mv -f "$temporary" "$directory/colors.toml"
+        '';
+      };
       lucioleXfceHelper = pkgs.writeTextDir "share/xfce4/helpers/luciole.desktop" ''
         [Desktop Entry]
         Version=1.0
@@ -49,6 +109,23 @@
 
       programs.luciole.enable = true;
       programs.xfconf.enable = true;
+
+      # Luciole reloads colors.toml in Automatic mode when Noctalia changes its palette.
+      systemd.user.paths.noctalia-luciole-theme = {
+        wantedBy = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
+        pathConfig.PathChanged = "%E/noctalia/colors.json";
+      };
+
+      systemd.user.services.noctalia-luciole-theme = {
+        description = "Sync Luciole with the Noctalia palette";
+        wantedBy = [ "graphical-session.target" ];
+        unitConfig.ConditionPathExists = "%E/noctalia/colors.json";
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = ''${lib.getExe syncLucioleTheme} "%E/noctalia/colors.json" "%E/luciole"'';
+        };
+      };
 
       environment.systemPackages = [
         pkgs.adw-gtk3
