@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.nixosModules.containers =
     {
@@ -38,7 +39,8 @@
         coder
         crane
         docker-compose
-        hadolint
+        # Hadolint 2.15.1 on 26.11 fails to build its spdx dependency.
+        inputs.nixpkgs-26-05.legacyPackages.${stdenv.hostPlatform.system}.hadolint
         devcontainer
         kubeconform
         kubernetes-helm

@@ -148,7 +148,9 @@ let
             export PATH
 
             eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
-            if (( $+commands[devenv] )); then
+            if [[ -r /etc/zsh/interactive-init.zsh ]]; then
+              source /etc/zsh/interactive-init.zsh
+            elif (( $+commands[devenv] )); then
               eval "$(devenv hook zsh)"
             fi
             HISTFILE=~/.zsh_history
@@ -236,13 +238,19 @@ let
 in
 {
   flake.nixosModules.zsh =
-    { pkgs, username, ... }:
+    {
+      config,
+      pkgs,
+      username,
+      ...
+    }:
     let
       zshPackage = self.packages.${pkgs.stdenv.hostPlatform.system}.zsh;
     in
     {
       # Required when using a wrapped zsh as a NixOS login shell.
       programs.zsh.enable = true;
+      environment.etc."zsh/interactive-init.zsh".text = config.programs.zsh.interactiveShellInit;
       environment.pathsToLink = [ "/share/zsh" ];
       environment.shells = [ zshPackage ];
       environment.systemPackages = [ zshPackage ] ++ runtimePkgsFor pkgs;

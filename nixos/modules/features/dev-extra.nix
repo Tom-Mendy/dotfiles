@@ -1,7 +1,15 @@
 {
   flake.nixosModules.devExtra =
-    { pkgs, unstable, ... }:
+    { pkgs, ... }:
     {
+      programs.devenv = {
+        enable = true;
+        enableBashIntegration = true;
+        enableFishIntegration = true;
+        enableNushellIntegration = true;
+        enableZshIntegration = true;
+      };
+
       environment.systemPackages = (
         with pkgs;
         [
@@ -18,7 +26,6 @@
           forgejo-cli
           playwright-driver
           rumdl
-          unstable.devenv
           nil
           sqlite
           wrkflw

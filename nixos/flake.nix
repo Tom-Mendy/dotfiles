@@ -15,7 +15,9 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    # Compatibility packages for Noctalia v4 and Hadolint.
+    nixpkgs-26-05.url = "github:nixos/nixpkgs/2ced669bc364aaadc953d5891c0d3edb6f521a00";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     luciole.url = "github:noctalia-dev/luciole/cachix";

@@ -41,6 +41,7 @@
         { config, ... }:
         {
           inherit pkgs;
+          package = inputs.nixpkgs-26-05.legacyPackages.${pkgs.stdenv.hostPlatform.system}.noctalia-shell;
           # Resolve user directories at launch, including paths containing spaces.
           env.NOCTALIA_CONFIG_DIR = lib.mkForce null;
           env.NOCTALIA_SETTINGS_FILE = lib.mkForce null;
