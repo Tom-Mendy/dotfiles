@@ -37,8 +37,9 @@
       url = "github:BirdeeHub/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Own nixpkgs: blaze pins a nightly and a DuckDB version against it.
-    blaze.url = "github:indexable-inc/blaze";
+    # The local x86-64 source build relies on this revision's Rust overlay
+    # and toolchain layout. Newer upstream flakes only package ARM binaries.
+    blaze.url = "github:indexable-inc/blaze/4eec83b1e02887335332bc7f1bf4a88bcf07cd2e";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

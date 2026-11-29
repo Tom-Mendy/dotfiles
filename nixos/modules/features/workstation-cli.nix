@@ -3,6 +3,18 @@
     { pkgs, ... }:
     {
       services.tailscale.enable = true;
+      # Apply this to both the standalone command and consumers such as mpv.
+      # Deno's rusty-v8 fails during GN generation on the current Nixpkgs pin.
+      nixpkgs.overlays = [
+        (final: prev: {
+          yt-dlp = (prev.yt-dlp.override { jsRuntime = final.nodejs; }).overrideAttrs (old: {
+            makeWrapperArgs = (old.makeWrapperArgs or [ ]) ++ [
+              "--add-flags"
+              "'--js-runtimes node'"
+            ];
+          });
+        })
+      ];
       environment.systemPackages = with pkgs; [
         # NOTE: do NOT re-enable cudaSupport/rocmSupport here without a
         # personal binary cache: any .override changes the derivation hash,
