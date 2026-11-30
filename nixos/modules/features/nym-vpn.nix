@@ -13,7 +13,7 @@
         pname = "nym-vpn-app";
         inherit version;
 
-        src = pkgs.appimageTools.extractType2 {
+        src = pkgs.appimageTools.extract {
           pname = "nym-vpn-app";
           inherit version;
           src = pkgs.fetchurl {
@@ -46,13 +46,31 @@
           install -Dm755 usr/bin/nym-vpn-app $out/libexec/nym-vpn-app
           mkdir -p $out/bin
           makeWrapper ${pkgs.stdenv.cc.bintools.dynamicLinker} $out/bin/nym-vpn-app \
-            --add-flags "--library-path ${pkgs.lib.makeLibraryPath [ pkgs.gtk3 pkgs.gdk-pixbuf pkgs.cairo pkgs.glib pkgs.webkitgtk_4_1 pkgs.libsoup_3 pkgs.openssl pkgs.dbus pkgs.stdenv.cc.cc.lib ]} $out/libexec/nym-vpn-app"
+            --add-flags "--library-path ${
+              pkgs.lib.makeLibraryPath [
+                pkgs.gtk3
+                pkgs.gdk-pixbuf
+                pkgs.cairo
+                pkgs.glib
+                pkgs.webkitgtk_4_1
+                pkgs.libsoup_3
+                pkgs.openssl
+                pkgs.dbus
+                pkgs.stdenv.cc.cc.lib
+              ]
+            } $out/libexec/nym-vpn-app"
           mkdir -p $out/share
           cp -r usr/share/icons $out/share/
           runHook postInstall
         '';
         postFixup = ''
-          gappsWrapperArgs+=(--prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.xdg-utils pkgs.desktop-file-utils pkgs.pciutils ]})
+          gappsWrapperArgs+=(--prefix PATH : ${
+            pkgs.lib.makeBinPath [
+              pkgs.xdg-utils
+              pkgs.desktop-file-utils
+              pkgs.pciutils
+            ]
+          })
           wrapProgram $out/bin/nym-vpn-app "''${gappsWrapperArgs[@]}"
         '';
       };
