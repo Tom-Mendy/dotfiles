@@ -19,6 +19,9 @@ fi
 # Only stow directories that actually exist in the repo
 DRY_RUN=0
 STOW_DIRS=(sesh nvim tmux zsh wofi ghostty herdr ssh git btop)
+if [[ -f "$SCRIPT_DIR/wakatime/.wakatime.cfg" ]]; then
+  STOW_DIRS+=(wakatime)
+fi
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
