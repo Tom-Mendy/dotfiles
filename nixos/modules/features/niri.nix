@@ -178,7 +178,20 @@
       };
 
       # Keep the login keyring unlocked when logging in through greetd.
-      security.pam.services.greetd.enableGnomeKeyring = true;
+      # NixOS 26.11 delegates greetd PAM to `login`, which pulls in Howdy and
+      # skips password auth before pam_gnome_keyring can unlock the keyring.
+      security.pam.services.greetd = {
+        useDefaultRules = lib.mkForce true;
+        allowNullPassword = true;
+        startSession = true;
+        enableGnomeKeyring = true;
+        rules = {
+          account.login.enable = false;
+          auth.login.enable = false;
+          password.login.enable = false;
+          session.login.enable = false;
+        };
+      };
 
       environment.etc."xdg/xfce4/helpers.rc".text = ''
         [Helpers]
