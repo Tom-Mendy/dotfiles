@@ -10,7 +10,7 @@
           yt-dlp = (prev.yt-dlp.override { jsRuntime = final.nodejs; }).overrideAttrs (old: {
             makeWrapperArgs = (old.makeWrapperArgs or [ ]) ++ [
               "--add-flags"
-              "'--js-runtimes node'"
+              "--js-runtimes=node"
             ];
           });
         })
