@@ -8,7 +8,10 @@
     }:
     let
       # Not nixpkgs' or the blaze flake's package: see nixos/pkgs/blaze.
-      blazePackage = import ../../pkgs/blaze { inherit (inputs) blaze; system = pkgs.stdenv.hostPlatform.system; };
+      blazePackage = import ../../pkgs/blaze {
+        inherit (inputs) blaze;
+        system = pkgs.stdenv.hostPlatform.system;
+      };
     in
     {
       environment.systemPackages = with pkgs; [
