@@ -6,7 +6,7 @@
       ...
     }:
     let
-      version = "2026.14.0";
+      version = "2026.17.0";
 
       # Use NixOS GTK/WebKit instead of the AppImage's bundled graphics stack.
       nym-vpn-app = pkgs.stdenv.mkDerivation {
@@ -18,7 +18,7 @@
           inherit version;
           src = pkgs.fetchurl {
             url = "https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v${version}/NymVPN_${version}_amd64.AppImage";
-            sha256 = "sha256-kbuDcozWBmZUsT0zb5qEDx5vCaZndfAjlVLJE4HFcFA=";
+            sha256 = "sha256-FhZm6ZX2f1CW2NfJ9XplMr/v7PSi5goOCoIH5+oDZ2Q=";
           };
         };
 
@@ -99,7 +99,7 @@
 
         src = pkgs.fetchurl {
           url = "https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v${version}/nym-vpn-core-v${version}_linux_x86_64.tar.gz";
-          sha256 = "sha256-6ciyQda54CBjA9OBJytCKq4jK5NLhchv5ymFLTxAGKg=";
+          sha256 = "sha256-IxLAi942bzSxiJLysxVUx//xT0uP1ZwqQ2u7GgA7kjg=";
         };
 
         sourceRoot = "nym-vpn-core-v${version}_linux_x86_64";
