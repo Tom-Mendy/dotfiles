@@ -1,28 +1,79 @@
+Host synology synology-local 10.0.0.11
+  HostName nainjoueur.synology.me
+  User tom
+  IdentitiesOnly no
+  # PubkeyAuthentication no
+
+# --- START CODER INCLUDE CODER-REMOTE ---
+# Managed by the Coder extension for VS Code and its forks.
+# Moves back to the top on connect; override options via coder.sshConfig.
+Include "~/.local/share/coder.coder-remote/ssh/*.conf"
+# --- END CODER INCLUDE CODER-REMOTE ---
+
 Host forgejo
- HostName forgejo.home.tom-mendy.com
- User git
- IdentityFile ~/.ssh/forgejo_key
- IdentitiesOnly yes
+  HostName forgejo.home.tom-mendy.com
+  User git
+  IdentitiesOnly no
 
 Host github
- HostName github.com
- User git
- IdentityFile ~/.ssh/github_key
- IdentitiesOnly yes
+  HostName github.com
+  User git
+  IdentitiesOnly no
 
 Host gitlab
- HostName gitlab.com
- User git
- IdentityFile ~/.ssh/gitlab_key
- IdentitiesOnly yes
+  HostName gitlab.com
+  User git
+  IdentitiesOnly no
 
-Host hstgr
- HostName srv1157007.hstgr.cloud
- User root
- IdentityFile ~/.ssh/github_key
- IdentitiesOnly yes
+Host node1
+  HostName 10.0.0.21
+  User tmendy
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/rbw/servers.pub
 
-Host synology synology-local 10.0.0.11
- HostName 10.0.0.11
- User tom
- PubkeyAuthentication no
+Host node3
+  HostName 10.0.0.23
+  User tmendy
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/rbw/servers.pub
+
+Host epitech
+  HostName 164.132.255.46
+  User ubuntu
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/rbw/servers.pub
+
+Host ovh
+  HostName vps-5370e947.vps.ovh.net
+  User debian
+  Port 2222
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/rbw/ovh.pub
+
+Host servking
+  Hostname servking
+  User tom
+  IdentityFile ~/.ssh/github_key
+
+# ------------START-CODER-----------
+# This section is managed by coder. DO NOT EDIT.
+#
+# You should not hand-edit this section unless you are removing it, all
+# changes will be lost when running "coder config-ssh".
+#
+Host coder.*
+	ConnectTimeout=0
+	StrictHostKeyChecking=no
+	UserKnownHostsFile=/dev/null
+	LogLevel ERROR
+	ProxyCommand /run/current-system/sw/bin/coder --global-config /home/tmendy/.config/coderv2 ssh --stdio --ssh-host-prefix coder. %h
+
+Host *.coder
+	ConnectTimeout=0
+	StrictHostKeyChecking=no
+	UserKnownHostsFile=/dev/null
+	LogLevel ERROR
+
+Match host *.coder !exec "/run/current-system/sw/bin/coder connect exists %h"
+	ProxyCommand /run/current-system/sw/bin/coder --global-config /home/tmendy/.config/coderv2 ssh --stdio --hostname-suffix coder %h
+# ------------END-CODER------------
