@@ -78,6 +78,7 @@
       nym-vpn-desktop = pkgs.makeDesktopItem {
         name = "nym-vpn";
         desktopName = "NymVPN";
+        icon = "nym-vpn-app";
         exec = "${nym-vpn-app}/bin/nym-vpn-app %U";
         terminal = false;
         type = "Application";
