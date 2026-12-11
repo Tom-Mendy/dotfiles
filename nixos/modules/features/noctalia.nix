@@ -40,6 +40,8 @@
             theme = {
               source = "builtin";
               builtin = "Noctalia";
+              mode = "auto";
+              pure_black_dark = true;
               templates = {
                 enable_builtin_templates = true;
                 builtin_ids = [ "luciole" ];
@@ -55,6 +57,7 @@
               position = "top";
               thickness = 28;
               margin_ends = 0;
+              radius = 0;
               start = [
                 "launcher"
                 "clock"
@@ -75,11 +78,14 @@
             shell = {
               clipboard_enabled = true;
               clipboard_auto_paste = "auto";
+              polkit_agent = true;
               launch_apps_as_systemd_services = false;
               launch_apps_custom_command = "${lib.getExe pkgs.app2unit} -- $CMD";
               launcher.app_grid = true;
               panel.launcher_position = "top_center";
             };
+
+            location.auto_locate = true;
 
             dock.enabled = false;
             idle.behavior.screen-off = {

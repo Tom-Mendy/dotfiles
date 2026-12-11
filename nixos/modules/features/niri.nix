@@ -139,7 +139,10 @@
       xdg.portal = {
         config.niri = {
           "org.freedesktop.impl.portal.Settings" = "gnome";
-          "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "gtk" ];
+          "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [
+            "luciole"
+            "gtk"
+          ];
         };
         extraPortals = [
           luciole
@@ -161,17 +164,8 @@
         };
       };
 
+      # L'agent polkit est fourni par Noctalia (shell.polkit_agent = true).
       security.polkit.enable = true;
-      systemd.user.services.polkit-gnome-agent = {
-        description = "GNOME Polkit authentication agent";
-        wantedBy = [ "graphical-session.target" ];
-        partOf = [ "graphical-session.target" ];
-        after = [ "graphical-session.target" ];
-        serviceConfig = {
-          ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-          Restart = "on-failure";
-        };
-      };
     };
 
   perSystem =
@@ -433,11 +427,11 @@
                   };
                   "Mod+O".toggle-overview = action;
 
-                  "Print".screenshot = action;
-                  "Mod+Shift+S".screenshot = action;
+                  "Print".spawn-sh = "${noctalia} msg screenshot-region";
+                  "Mod+Shift+S".spawn-sh = "${noctalia} msg screenshot-region";
                   "Ctrl+Shift+S".spawn-sh = "${noctalia} msg screenshot-region";
-                  "Ctrl+Print".screenshot-screen = action;
-                  "Alt+Print".screenshot-window = action;
+                  "Ctrl+Print".spawn-sh = "${noctalia} msg screenshot-fullscreen";
+                  "Alt+Print".spawn-sh = "${noctalia} msg screenshot-window";
 
                   "XF86AudioRaiseVolume".spawn-sh = "${noctalia} msg volume-up";
                   "XF86AudioLowerVolume".spawn-sh = "${noctalia} msg volume-down";
