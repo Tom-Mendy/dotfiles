@@ -26,6 +26,8 @@
         android-tools
         dig
         eza
+        openbao
+        kanidm_1_12
         fastfetch
         file
         htop
