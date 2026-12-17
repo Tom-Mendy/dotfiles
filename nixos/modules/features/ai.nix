@@ -9,7 +9,6 @@
         codex
         antigravity-cli
         antigravity-acp
-        grok-build
         opencode
         t3code
       ];
