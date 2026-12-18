@@ -8,6 +8,7 @@
         brightnessctl
         bruno
         cpu-x
+        drawio
         libreoffice
         localsend
         ntfs3g

@@ -72,7 +72,7 @@
                 "brightness"
                 "control-center"
               ];
-              monitor."eDP-1".auto_hide = true;
+              # monitor."eDP-1".auto_hide = true;
             };
 
             shell = {

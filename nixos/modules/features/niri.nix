@@ -239,7 +239,7 @@
           name = "9:  Chat";
           matches = [
             {
-              app-id = "^(Vesktop|vesktop|teams-for-linux|signal|Element|element|karere|io\\.github\\.tobagin\\.karere|Tuta Mail)$";
+              app-id = "^(Vesktop|vesktop|teams-for-linux|signal|Element|element|karere|io\\.github\\.tobagin\\.karere)$";
             }
           ];
         }
