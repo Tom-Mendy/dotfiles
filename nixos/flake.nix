@@ -24,6 +24,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    drift.url = "github:drift-hq/drift/993a8b0a7f4948adadce82d4eca545526a9a298b";
 
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
