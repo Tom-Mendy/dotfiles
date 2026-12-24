@@ -3,7 +3,7 @@
     "blaze": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": ["nixpkgs"],
         "rust-overlay": "rust-overlay"
       },
       "locked": {
@@ -23,9 +23,7 @@
     },
     "drift": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
         "lastModified": 1797530159,
@@ -80,9 +78,7 @@
     },
     "helium": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1797855445,
@@ -115,9 +111,7 @@
     },
     "luciole": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
+        "nixpkgs": ["nixpkgs-unstable"]
       },
       "locked": {
         "lastModified": 1798067195,
@@ -199,9 +193,7 @@
     },
     "noctalia-greeter": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1797780134,
@@ -234,10 +226,7 @@
     },
     "rust-overlay": {
       "inputs": {
-        "nixpkgs": [
-          "blaze",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["blaze", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1793086596,
@@ -270,9 +259,7 @@
     },
     "wrapper-modules": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1797338853,
@@ -290,9 +277,7 @@
     },
     "zen-browser": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1798110574,
