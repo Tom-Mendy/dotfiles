@@ -99,6 +99,7 @@
               position = "top_center";
               background_opacity = 0.5;
               hide_delay_ms = 1000;
+              kinds.media = false;
             };
             wallpaper = {
               enabled = true;
