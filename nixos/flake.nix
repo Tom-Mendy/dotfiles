@@ -18,14 +18,19 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    luciole.url = "github:noctalia-dev/luciole/cachix";
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
-    drift.url = "github:drift-hq/drift/993a8b0a7f4948adadce82d4eca545526a9a298b";
-
+    drift = {
+      url = "github:drift-hq/drift/993a8b0a7f4948adadce82d4eca545526a9a298b";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
