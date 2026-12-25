@@ -79,6 +79,21 @@
 
       networking.hostName = "zephyrusG14";
 
+      # DisplayPort audio also uses the ALSA HDMI sink names.
+      services.pipewire.wireplumber.extraConfig."60-display-audio" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [
+              {
+                "media.class" = "Audio/Sink";
+                "node.name" = "~alsa_output.*[.]hdmi.*";
+              }
+            ];
+            actions.update-props."priority.session" = 1400;
+          }
+        ];
+      };
+
       services.fstrim.enable = true;
 
       services.btrfs.autoScrub = {

@@ -11,6 +11,13 @@
     let
       luciole = config.programs.luciole.package;
       lucioleDesktop = "dev.noctalia.luciole.desktop";
+      # The upstream Display launcher is restricted to XFCE.
+      xfceDisplayLauncher = pkgs.runCommand "xfce-display-launcher" { } ''
+        mkdir -p "$out/share/applications"
+        sed '/^OnlyShowIn=/d' \
+          ${pkgs.xfce4-settings}/share/applications/xfce-display-settings.desktop \
+          > "$out/share/applications/xfce-display-settings.desktop"
+      '';
       lucioleXfceHelper = pkgs.writeTextDir "share/xfce4/helpers/luciole.desktop" ''
         [Desktop Entry]
         Version=1.0
@@ -58,6 +65,7 @@
         pkgs.kdePackages.breeze-icons
         pkgs.loupe
         pkgs.xfce4-settings
+        (lib.hiPrio xfceDisplayLauncher)
         ghosttyXfceHelper
         lucioleXfceHelper
         pkgs.unar
