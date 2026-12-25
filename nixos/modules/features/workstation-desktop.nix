@@ -1,6 +1,6 @@
 {
   flake.nixosModules.workstationDesktop =
-    { pkgs, unstable, ... }:
+    { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
         alsa-lib
@@ -15,7 +15,7 @@
         xmind
         arduino-ide
         policycoreutils
-        unstable.ladybird
+        ladybird
         qalculate-gtk
         speedtest
         # veracrypt
