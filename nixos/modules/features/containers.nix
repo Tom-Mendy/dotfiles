@@ -2,30 +2,26 @@
 {
   flake.nixosModules.containers =
     {
-      lib,
       pkgs,
-      username,
       ...
     }:
     {
       virtualisation = {
         containers = {
           enable = true;
+          containersConf.settings.engine.compose_warning_logs = false;
           registries.settings.unqualified-search-registries = [ "docker.io" ];
         };
         podman = {
           enable = true;
           # Create a `docker` alias for podman, to use it as a drop-in replacement
           dockerCompat = true;
-          # Expose the Podman socket at /var/run/docker.sock for docker-compose & Testcontainers
-          dockerSocket.enable = true;
           defaultNetwork.settings.dns_enabled = true;
         };
       };
 
-      users.users.${username}.extraGroups = lib.mkAfter [
-        "podman"
-      ];
+      # Point Docker clients (docker-compose, Testcontainers, etc.) to the rootless Podman socket
+      environment.sessionVariables.DOCKER_HOST = "unix://\${XDG_RUNTIME_DIR}/podman/podman.sock";
 
       environment.systemPackages = with pkgs; [
         argocd
