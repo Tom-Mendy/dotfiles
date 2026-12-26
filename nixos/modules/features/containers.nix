@@ -9,26 +9,22 @@
     }:
     {
       virtualisation = {
-        containers.enable = true;
-        docker = {
+        containers = {
           enable = true;
-          # Use the rootless mode - run Docker daemon as non-root user
-          # rootless = {
-          #   enable = true;
-          #   setSocketVariable = true;
-          # };
+          registries.settings.unqualified-search-registries = [ "docker.io" ];
         };
-        # podman = {
-        #   enable = true;
-        #   # Create a `docker` alias for podman, to use it as a drop-in replacement
-        #   # dockerCompat = true;
-        #   defaultNetwork.settings.dns_enabled = true;
-        # };
+        podman = {
+          enable = true;
+          # Create a `docker` alias for podman, to use it as a drop-in replacement
+          dockerCompat = true;
+          # Expose the Podman socket at /var/run/docker.sock for docker-compose & Testcontainers
+          dockerSocket.enable = true;
+          defaultNetwork.settings.dns_enabled = true;
+        };
       };
 
       users.users.${username}.extraGroups = lib.mkAfter [
-        "docker"
-        # "podman"
+        "podman"
       ];
 
       environment.systemPackages = with pkgs; [
