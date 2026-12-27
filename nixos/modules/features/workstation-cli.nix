@@ -16,6 +16,7 @@
         })
       ];
       environment.systemPackages = with pkgs; [
+        axel
         # NOTE: do NOT re-enable cudaSupport/rocmSupport here without a
         # personal binary cache: any .override changes the derivation hash,
         # so the official cache can no longer be used and btop (+ its CUDA
@@ -25,12 +26,14 @@
         curl
         android-tools
         dig
+        dust
         eza
         openbao
         kanidm_1_12
         fastfetch
         file
         htop
+        hyperfine
         inxi
         iw
         killall
