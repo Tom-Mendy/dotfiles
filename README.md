@@ -29,9 +29,10 @@ Ce script :
 
 ## NixOS
 
-The NixOS flake is intentionally kept under `nixos/`. The
-`zephyrusG14` host selects optional features by importing modules from
-`nixos/modules/features/`.
+The NixOS flake is intentionally kept under `nixos/` using the dendritic
+`flake-parts` + `import-tree` architecture (`nixos/modules/{system,attrs,features,hosts}/`).
+The `zephyrusG14` host composes base `system` modules, `attrs` profiles (`dev`,
+`workstation`), and opt-in modules from `nixos/modules/features/`.
 
 Rebuild the host:
 

@@ -10,18 +10,22 @@
     perSystem =
       { lib, system, ... }:
       let
-        # Single shared instance for everything under perSystem (wrappers,
-        # devShell, formatter): allowUnfree on, so no module needs its own
-        # `import nixpkgs` (each extra instance adds a full nixpkgs
-        # evaluation to EVERY nix command). Replaces flake-parts' default
-        # legacyPackages instance; free packages resolve to identical paths.
+        # Single shared nixpkgs instances for everything under perSystem and
+        # moduleWithSystem (wrappers, devShell, formatter, unstable packages):
+        # allowUnfree on, so no module needs its own `import nixpkgs`.
         pkgs = import inputs.nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
+        unstable = import inputs.nixpkgs-unstable {
           inherit system;
           config.allowUnfree = true;
         };
       in
       {
-        _module.args.pkgs = pkgs;
+        _module.args = {
+          inherit pkgs unstable;
+        };
 
         devShells.default = pkgs.mkShellNoCC {
           packages = with pkgs; [

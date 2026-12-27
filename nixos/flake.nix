@@ -1,5 +1,5 @@
 {
-  # Same caches as nixosModules.common, but for `nix build` / `nix run`
+  # Same caches as nixosModules.nixSettings, but for `nix build` / `nix run`
   # invocations before (or without) the NixOS config is applied.
   nixConfig = {
     extra-substituters = [

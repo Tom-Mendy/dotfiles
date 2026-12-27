@@ -45,7 +45,10 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Incremental Rust build and test tool";
     homepage = "https://ix.dev/blaze";
-    license = with lib.licenses; [ mit asl20 ];
+    license = with lib.licenses; [
+      mit
+      asl20
+    ];
     mainProgram = "blaze";
     platforms = builtins.attrNames targets;
   };

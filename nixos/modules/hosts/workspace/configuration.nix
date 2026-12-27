@@ -4,17 +4,15 @@
     {
       lib,
       pkgs,
-      username,
       ...
     }:
     {
-      imports = [
-        self.nixosModules.common
-        self.nixosModules.containers
-        self.nixosModules.devCore
-        self.nixosModules.devExtra
-        self.nixosModules.neovim
-        self.nixosModules.zsh
+      imports = with self.nixosModules; [
+        core
+        networking
+        dev
+        neovim
+        zsh
       ];
 
       networking.hostName = "workspace";
@@ -24,37 +22,13 @@
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
       boot.kernelPackages = pkgs.linuxPackages;
-      boot.kernel.sysctl = {
-        "vm.swappiness" = 10;
-        "vm.page-cluster" = 0;
-      };
-
-      zramSwap = {
-        enable = true;
-        algorithm = "zstd";
-        memoryPercent = 25;
-        priority = 100;
-      };
-
-      services.openssh = {
-        enable = true;
-        settings = {
-          PasswordAuthentication = false;
-          KbdInteractiveAuthentication = false;
-          PermitRootLogin = "no";
-        };
-      };
-
-      users.users.${username}.openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGndRLmp+mIsp+K1QP8uutK+u27wdkknhRaNusnb3Rn8"
-      ];
+      boot.kernel.sysctl."vm.swappiness" = 10;
+      zramSwap.memoryPercent = 25;
 
       networking.firewall = {
         enable = true;
         allowedTCPPorts = [ 22 ];
       };
-
-      services.tailscale.enable = true;
 
       environment.systemPackages = with pkgs; [
         curl
