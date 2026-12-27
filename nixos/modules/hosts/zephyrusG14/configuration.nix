@@ -187,6 +187,8 @@
 
       services.cardwired = {
         enable = true;
+        # Linux 7.4 added an idmap argument to inode_permission; requires cardwire >= 0.12.4.
+        package = unstable.cardwire;
         settings = {
           auto_apply_gpu_state = true;
           # Nvidia blocking is still experimental in Cardwire.
