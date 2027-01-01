@@ -43,6 +43,27 @@
 
       networking.hostName = "zephyrusG14";
 
+      nixpkgs.overlays = [
+        (_final: prev: {
+          # Python 3.14.11's scorer path needs to survive Sphinx changing directories.
+          python3 =
+            if prev.python3.version == "3.14.11" then
+              prev.python3.overrideAttrs (old: {
+                passthru = old.passthru // {
+                  doc = old.passthru.doc.overrideAttrs (doc: {
+                    postPatch = (doc.postPatch or "") + ''
+                      substituteInPlace Doc/conf.py \
+                        --replace-fail 'html_search_scorer = "tools/static/search_scorer.js"' \
+                        'html_search_scorer = os.path.abspath("tools/static/search_scorer.js")'
+                    '';
+                  });
+                };
+              })
+            else
+              prev.python3;
+        })
+      ];
+
       boot = {
         loader.systemd-boot.enable = true;
         loader.systemd-boot.configurationLimit = 10;
